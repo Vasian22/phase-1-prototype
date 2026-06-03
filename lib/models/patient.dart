@@ -18,6 +18,10 @@ class Patient {
   final List<int> historicalSteps;
   final List<double> historicalSleepHours;
 
+  // Weekly historical data
+  final List<int> weeklyHeartRate;
+  final List<int> weeklySpO2;
+
   const Patient({
     required this.id,
     required this.name,
@@ -33,6 +37,8 @@ class Patient {
     required this.historicalSpO2,
     required this.historicalSteps,
     required this.historicalSleepHours,
+    required this.weeklyHeartRate,
+    required this.weeklySpO2,
   });
 
   factory Patient.fromJson(Map<String, dynamic> json) {
@@ -51,6 +57,8 @@ class Patient {
       historicalSpO2: List<int>.from(json['historicalSpO2'] as List),
       historicalSteps: List<int>.from(json['historicalSteps'] as List),
       historicalSleepHours: List<double>.from((json['historicalSleepHours'] as List).map((x) => (x as num).toDouble())),
+      weeklyHeartRate: List<int>.from(json['weeklyHeartRate'] as List? ?? []),
+      weeklySpO2: List<int>.from(json['weeklySpO2'] as List? ?? []),
     );
   }
 
@@ -70,6 +78,8 @@ class Patient {
       'historicalSpO2': historicalSpO2,
       'historicalSteps': historicalSteps,
       'historicalSleepHours': historicalSleepHours,
+      'weeklyHeartRate': weeklyHeartRate,
+      'weeklySpO2': weeklySpO2,
     };
   }
 }

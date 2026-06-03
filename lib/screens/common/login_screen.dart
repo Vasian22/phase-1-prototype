@@ -216,6 +216,27 @@ class _LoginScreenState extends State<LoginScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    "Don't have an account? ",
+                    style: TextStyle(color: AppTheme.textLight),
+                  ),
+                  InkWell(
+                    onTap: () => Navigator.pushNamed(context, '/signup'),
+                    child: const Text(
+                      'Sign Up',
+                      style: TextStyle(
+                        color: AppTheme.primary,
+                        fontWeight: FontWeight.bold,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 40),
               // Test Accounts Tooltip Card
               Container(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'utils/theme.dart';
 import 'screens/common/login_screen.dart';
+import 'screens/common/signup_screen.dart';
 import 'screens/common/patient_navbar.dart';
 import 'screens/common/doctor_navbar.dart';
 import 'screens/consultation/video_consultation_screen.dart';
@@ -22,6 +23,7 @@ class PatientCareApp extends StatelessWidget {
       initialRoute: '/login',
       routes: {
         '/login': (context) => const LoginScreen(),
+        '/signup': (context) => const SignupScreen(),
         '/patient_home': (context) => const PatientNavbar(),
         '/doctor_home': (context) => const DoctorNavbar(),
         '/video_consultation': (context) => const VideoConsultationScreen(),

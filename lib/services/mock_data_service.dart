@@ -89,6 +89,8 @@ class MockDataService extends ChangeNotifier {
         historicalSpO2: [98, 98, 97, 98, 99, 98, 98, 98, 97, 99, 98],
         historicalSteps: [5400, 6200, 7100, 4800, 8420, 10500, 8420],
         historicalSleepHours: [6.8, 7.2, 8.0, 5.5, 7.5, 7.0, 7.5],
+        weeklyHeartRate: [72, 74, 76, 73, 75, 78, 72],
+        weeklySpO2: [98, 98, 97, 98, 98, 99, 98],
       ),
       const Patient(
         id: 'pat_2',
@@ -105,6 +107,8 @@ class MockDataService extends ChangeNotifier {
         historicalSpO2: [96, 95, 95, 96, 94, 95, 95, 96, 95, 94, 95],
         historicalSteps: [2500, 3100, 4000, 1900, 3210, 5400, 3210],
         historicalSleepHours: [6.0, 5.5, 6.2, 5.0, 5.8, 6.5, 5.8],
+        weeklyHeartRate: [84, 86, 85, 83, 85, 87, 85],
+        weeklySpO2: [95, 95, 96, 95, 94, 95, 95],
       ),
       const Patient(
         id: 'pat_temp',
@@ -121,6 +125,8 @@ class MockDataService extends ChangeNotifier {
         historicalSpO2: [99, 99, 98, 99, 99, 99, 99, 98, 99, 99, 99],
         historicalSteps: [8200, 9500, 11200, 7600, 10540, 12000, 10540],
         historicalSleepHours: [7.8, 8.0, 7.5, 8.5, 8.2, 8.0, 8.2],
+        weeklyHeartRate: [68, 67, 69, 71, 68, 70, 68],
+        weeklySpO2: [99, 99, 98, 99, 99, 99, 99],
       ),
     ]);
 
@@ -261,5 +267,16 @@ class MockDataService extends ChangeNotifier {
       _appointments[idx] = _appointments[idx].copyWith(status: newStatus);
       notifyListeners();
     }
+  }
+
+  // Registry modifications
+  void registerPatient(Patient patient) {
+    _patients.add(patient);
+    notifyListeners();
+  }
+
+  void registerDoctor(Doctor doctor) {
+    _doctors.add(doctor);
+    notifyListeners();
   }
 }
