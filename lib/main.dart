@@ -4,7 +4,7 @@ import 'screens/common/login_screen.dart';
 import 'screens/common/signup_screen.dart';
 import 'screens/common/patient_navbar.dart';
 import 'screens/common/doctor_navbar.dart';
-import 'screens/consultation/video_consultation_screen.dart';
+import 'consultation/video_call_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,7 +26,7 @@ class PatientCareApp extends StatelessWidget {
         '/signup': (context) => const SignupScreen(),
         '/patient_home': (context) => const PatientNavbar(),
         '/doctor_home': (context) => const DoctorNavbar(),
-        '/video_consultation': (context) => const VideoConsultationScreen(),
+        '/video_call': (context) => const VideoCallScreen(),
       },
     );
   }

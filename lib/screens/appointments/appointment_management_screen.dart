@@ -284,13 +284,15 @@ class AppointmentManagementScreen extends StatelessWidget {
                             ),
                           ),
                           onPressed: () {
-                            Navigator.pushNamed(context, '/video_consultation', arguments: {
-                              'patientName': appt.patientName,
-                              'doctorName': appt.doctorName,
+                            final roomId = "${appt.doctorId}_${appt.patientId}_${appt.id}";
+                            final doctorName = AuthService().currentUserName ?? appt.doctorName;
+                            Navigator.pushNamed(context, '/video_call', arguments: {
+                              'roomId': roomId,
+                              'userName': doctorName,
                             });
                           },
                           icon: const Icon(Icons.videocam_rounded, size: 18),
-                          label: const Text('Start Call', style: TextStyle(fontSize: 13)),
+                          label: const Text('Start Consultation', style: TextStyle(fontSize: 13)),
                         ),
                       ),
                       const SizedBox(width: 12),

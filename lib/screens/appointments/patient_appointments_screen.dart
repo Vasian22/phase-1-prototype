@@ -217,12 +217,14 @@ class PatientAppointmentsScreen extends StatelessWidget {
                               ),
                             ),
                             onPressed: () {
-                              Navigator.pushNamed(context, '/video_consultation', arguments: {
-                                'patientName': appt.patientName,
-                                'doctorName': appt.doctorName,
+                              final roomId = "${appt.doctorId}_${appt.patientId}_${appt.id}";
+                              final patientName = AuthService().currentUserName ?? appt.patientName;
+                              Navigator.pushNamed(context, '/video_call', arguments: {
+                                'roomId': roomId,
+                                'userName': patientName,
                               });
                             },
-                            child: const Text('Join Video', style: TextStyle(fontSize: 13)),
+                            child: const Text('Join Consultation', style: TextStyle(fontSize: 13)),
                           ),
                         ),
                       ],

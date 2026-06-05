@@ -3,6 +3,7 @@ import '../../services/auth_service.dart';
 import '../../services/mock_data_service.dart';
 import '../../utils/theme.dart';
 import '../../widgets/custom_card.dart';
+import '../../models/appointment.dart';
 
 class DoctorDashboardScreen extends StatelessWidget {
   final Function(int)? onTabSelect;
@@ -147,6 +148,7 @@ class DoctorDashboardScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   _buildQuickActionsGrid(context),
+                  _buildTodayVirtualConsultations(context, todayAppointments, authService.currentUserName ?? 'Dr. Sarah Connor'),
                   const SizedBox(height: 28),
 
                   // Pending Requests Preview
@@ -349,12 +351,16 @@ class DoctorDashboardScreen extends StatelessWidget {
         _buildActionTile(
           context,
           icon: Icons.videocam_rounded,
-          title: 'Mock Video Call',
+          title: 'Start Consultation',
           color: AppTheme.secondary,
           onTap: () {
-            Navigator.pushNamed(context, '/video_consultation', arguments: {
-              'patientName': 'Alex Rivera',
-              'doctorName': 'Dr. Sarah Connor',
+            final authService = AuthService();
+            final doctorId = authService.currentUserId ?? 'doc_1';
+            final doctorName = authService.currentUserName ?? 'Dr. Sarah Connor';
+            final roomId = "${doctorId}_pat_1_appt_1"; // Mock doctorId_patientId_appointmentId format
+            Navigator.pushNamed(context, '/video_call', arguments: {
+              'roomId': roomId,
+              'userName': doctorName,
             });
           },
         ),
@@ -512,6 +518,106 @@ class DoctorDashboardScreen extends StatelessWidget {
           },
         );
       },
+    );
+  }
+
+  Widget _buildTodayVirtualConsultations(
+    BuildContext context,
+    List<Appointment> todayAppointments,
+    String doctorName,
+  ) {
+    final theme = Theme.of(context);
+    final todayOnline = todayAppointments.where((appt) => appt.mode == 'Online' && appt.status == 'Upcoming').toList();
+
+    if (todayOnline.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Today's Virtual Consultations",
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 12),
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: todayOnline.length,
+          itemBuilder: (context, index) {
+            final appt = todayOnline[index];
+            final roomId = "${appt.doctorId}_${appt.patientId}_${appt.id}";
+
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: CustomCard(
+                borderSide: const BorderSide(color: AppTheme.secondaryLight, width: 1.5),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 20,
+                      backgroundColor: AppTheme.primaryLight,
+                      child: Text(
+                        appt.patientName.substring(0, 1),
+                        style: const TextStyle(
+                          color: AppTheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            appt.patientName,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: AppTheme.textDark,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Time: ${appt.timeSlot}',
+                            style: const TextStyle(
+                              color: AppTheme.textLight,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppTheme.secondary,
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.pushNamed(context, '/video_call', arguments: {
+                          'roomId': roomId,
+                          'userName': doctorName,
+                        });
+                      },
+                      child: const Text(
+                        'Start Consultation',
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }

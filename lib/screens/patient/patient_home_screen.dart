@@ -313,9 +313,11 @@ class PatientHomeScreen extends StatelessWidget {
                   return CustomCard(
                     onTap: () {
                       if (appt.mode == 'Online') {
-                        Navigator.pushNamed(context, '/video_consultation', arguments: {
-                          'patientName': appt.patientName,
-                          'doctorName': appt.doctorName,
+                        final roomId = "${appt.doctorId}_${appt.patientId}_${appt.id}";
+                        final patientName = AuthService().currentUserName ?? appt.patientName;
+                        Navigator.pushNamed(context, '/video_call', arguments: {
+                          'roomId': roomId,
+                          'userName': patientName,
                         });
                       }
                     },
@@ -437,9 +439,11 @@ class PatientHomeScreen extends StatelessWidget {
                                 backgroundColor: AppTheme.secondary,
                               ),
                               onPressed: () {
-                                Navigator.pushNamed(context, '/video_consultation', arguments: {
-                                  'patientName': appt.patientName,
-                                  'doctorName': appt.doctorName,
+                                final roomId = "${appt.doctorId}_${appt.patientId}_${appt.id}";
+                                final patientName = AuthService().currentUserName ?? appt.patientName;
+                                Navigator.pushNamed(context, '/video_call', arguments: {
+                                  'roomId': roomId,
+                                  'userName': patientName,
                                 });
                               },
                               icon: const Icon(Icons.video_call_rounded, color: Colors.white),
